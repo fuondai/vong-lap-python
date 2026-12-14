@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffaf0">
+<title>Vòng lặp Python với for và while | Học cùng Miu</title>
+<meta name="description" content="Sổ tay Python cho người mới học. Theo dõi từng lượt lặp for và while, xem lời giải và thử 8 bài tập cùng Miu.">
+<meta property="og:title" content="Học cùng Miu • Vòng lặp Python">
+<meta property="og:description" content="Cùng Miu đếm từ 1 đến 3, theo dõi từng lượt lặp và tự giải 8 bài tập Python.">
+<meta property="og:image" content="https://fuondai.github.io/vong-lap-python/anh/bia.jpg">
+<meta property="og:locale" content="vi_VN">
+<link rel="icon" href="anh/miu.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="reader.js"></script>
+</head>
+<body id="dau">
+<header><nav class="wrap bar" aria-label="Thanh điều hướng">
+<a class="brand" href="#dau"><img src="anh/miu.jpg" alt="" width="46" height="46">Học cùng Miu</a>
+<a class="wide" href="#trang-17">Bài tập</a>
+<a class="wide" href="#trang-21">Ôn nhanh</a>
+<a class="wide" href="#tai">Tải tài liệu</a>
+<details id="menu"><summary><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Mục lục</summary>
+<div class="contents mobileToc"><a href="#trang-2" data-page="2"><span>02</span>Làm quen</a>
+<a href="#trang-3" data-page="3"><span>03</span>Vòng lặp for</a>
+<a href="#trang-5" data-page="5"><span>05</span>Vòng lặp while</a>
+<a href="#trang-7" data-page="7"><span>07</span>Bài trên lớp</a>
+<a href="#trang-10" data-page="10"><span>10</span>Danh sách</a>
+<a href="#trang-16" data-page="16"><span>16</span>Tìm và sửa lỗi</a>
+<a href="#trang-17" data-page="17"><span>17</span>Bài tự luyện</a>
+<a href="#trang-19" data-page="19"><span>19</span>Đáp án</a>
+<a href="#trang-21" data-page="21"><span>21</span>Phiếu ôn nhanh</a><a href="#tai">Tải tài liệu</a></div>
+</details>
+</nav><div id="progress"></div></header>
+<main>
+<section class="hero">
+<div class="wrap cover">
+<div class="intro">
+<div class="kicker"><span aria-hidden="true">★</span> Sổ tay tự học Python 3</div>
+<h1>Vòng lặp Python<br><em>for</em> <small>và</small> <em>while</em></h1>
+<p>Vì sao máy in 1, 2, 3 rồi dừng? Cùng Miu theo dõi từng bước và tự viết vòng lặp đầu tiên.</p>
+<div class="actions"><a class="primary" href="#trang-2">Bắt đầu học <span>→</span></a><a class="textlink" href="#trang-5">Thử chạy từng bước</a></div>
+</div>
+<img class="art" src="anh/bia.jpg" width="1785" height="1182" alt="Bạn học sinh bên máy tính và Miu nhảy qua những viên đá đầy màu sắc." fetchpriority="high">
+</div>
+</section>
+<div class="wrap reader">
+<nav class="contents desktopToc" aria-label="Mục lục các phần">
+<strong>Mục lục</strong>
+<a href="#trang-2" data-page="2"><span>02</span>Làm quen</a>
+<a href="#trang-3" data-page="3"><span>03</span>Vòng lặp for</a>
+<a href="#trang-5" data-page="5"><span>05</span>Vòng lặp while</a>
+<a href="#trang-7" data-page="7"><span>07</span>Bài trên lớp</a>
+<a href="#trang-10" data-page="10"><span>10</span>Danh sách</a>
+<a href="#trang-16" data-page="16"><span>16</span>Tìm và sửa lỗi</a>
+<a href="#trang-17" data-page="17"><span>17</span>Bài tự luyện</a>
+<a href="#trang-19" data-page="19"><span>19</span>Đáp án</a>
+<a href="#trang-21" data-page="21"><span>21</span>Phiếu ôn nhanh</a>
+<a href="#tai" data-page="22"><span>↓</span>Tải tài liệu</a></nav>
+<div class="lessons">
+<article id="trang-2"><div class="kicker">Trang 02 &nbsp; / &nbsp; LÀM QUEN</div><h2>Bắt đầu từ đâu?</h2>
+<img class="portrait" loading="lazy" src="anh/miu.jpg" alt="Miu ghi chép" width="136" height="136">
+<p>Vì sao máy in 1, 2, 3 rồi dừng? Em hãy lấy một tờ giấy và thử làm máy tính. Mỗi lần Miu nhảy qua một viên đá, em ghi lại một dòng xem điều gì vừa thay đổi.</p>
+<p>Mỗi lần máy làm lại một nhóm lệnh, ta gọi đó là một lượt lặp. Khi đọc một đoạn mã, em thử dùng ngón tay chỉ vào đúng dòng máy đang chạy.</p>
+<h3>Chạy thử trên máy có Python 3 và IDLE</h3>
+<div class="step"><b>1</b><p>Mở IDLE. Chọn File &gt; New File để gõ mã hoặc File &gt; Open để mở một tệp .py trong bộ thực hành. Bỏ qua dấu &gt;&gt;&gt; khi chép từ sách.</p></div>
+<div class="step"><b>2</b><p>Lưu tệp rồi chọn Run &gt; Run Module (F5). Đọc kết quả trong cửa sổ Shell. Nếu máy hỏi, gõ một số rồi nhấn Enter.</p></div>
+<div class="step"><b>3</b><p>Đổi một số, đoán kết quả và chạy lại. Nếu chưa có máy, em vẫn có thể lần theo các bảng trong sách bằng giấy và bút.</p></div>
+<a class="jump" href="Thuc-hanh-Python.zip" download>Tải 11 tệp thực hành Python ↓</a>
+</article>
+<article id="trang-3"><div class="kicker">Trang 03 &nbsp; / &nbsp; VÒNG LẶP FOR</div><h2>Ba bước nhảy của Miu</h2>
+<img class="portrait" loading="lazy" src="anh/nhay.jpg" alt="Miu nhảy qua ba viên đá" width="136" height="136">
+<p>Miu cần nhảy qua ba viên đá. Em muốn máy in số thứ tự của từng viên. Việc “in một số” lặp lại, còn số cần in thì thay đổi.</p>
+<h3>Thử viết một lần để máy làm ba lượt</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">4</span>):
+<mark>    <span class="fn">print</span>(i)</mark>
+<span class="fn">print</span>(<span class="string">"Xong!"</span>)</code></pre></div>
+<h4>Màn hình</h4><pre class="output">1
+2
+3
+Xong!</pre>
+<div class="step"><b>1</b><p>range(1, 4) cho các số 1, 2, 3. Máy dừng trước mốc 4.</p></div>
+<div class="step"><b>2</b><p>for lần lượt gán từng số cho biến i. Em có thể hình dung i là một ô nhớ. Mỗi lượt, máy thay số trong ô bằng số tiếp theo.</p></div>
+<div class="step"><b>3</b><p>Sau dấu hai chấm (:), em thụt dòng print(i) vào 4 dấu cách để in i ở mỗi lượt. Dòng cuối thẳng hàng với for nên chỉ chạy một lần khi lặp xong.</p></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Lượt</th><th scope="col">Giá trị của i</th><th scope="col">Việc máy làm</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>In 1</td></tr><tr><td>2</td><td>2</td><td>In 2</td></tr><tr><td>3</td><td>3</td><td>In 3</td></tr></tbody></table></div>
+<aside class="note n1"><strong>Em thử đoán</strong><p>Nếu thụt dòng print("Xong!") vào ngang với print(i), máy sẽ in “Xong!” mấy lần? Mỗi lượt in một lần, vậy cả ba lượt in ba lần.</p></aside>
+</article>
+<article id="trang-4"><div class="kicker">Trang 04 &nbsp; / &nbsp; VÒNG LẶP FOR</div><h2>Đọc range() trên trục số</h2>
+<p>Em đọc range(2, 10, 2) từ trái sang phải. Bắt đầu ở 2, mỗi lượt tiến 2 đơn vị. Khi chạm hoặc vượt 10 thì dừng.</p>
+<img class="figure" loading="lazy" src="anh/range.jpg" alt="Bắt đầu ở 2, nhảy 2 đơn vị. Dừng trước 10." width="530" height="168">
+<div class="result"><b>Các số nhận được</b><code>2   4   6   8</code></div>
+<h3>Ba cách viết thường gặp</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Lệnh</th><th scope="col">Các số lần lượt nhận được</th><th scope="col">Cách đọc</th></tr></thead><tbody><tr><td>range(4)</td><td>0, 1, 2, 3</td><td>Từ 0, tăng 1</td></tr><tr><td>range(2, 5)</td><td>2, 3, 4</td><td>Từ 2, tăng 1</td></tr><tr><td>range(2, 10, 2)</td><td>2, 4, 6, 8</td><td>Từ 2, tăng 2</td></tr></tbody></table></div>
+<h3>Đếm lùi được không?</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">5</span>, <span class="number">0</span>, -<span class="number">2</span>):
+    <span class="fn">print</span>(i, end=<span class="string">" "</span>)</code></pre></div>
+<p>Được. Bước -2 làm i giảm dần. Máy in 5 3 1. Lần tiếp theo sẽ là -1, đã qua mốc 0 nên dừng.</p>
+<p>Cụm end=" " giúp in các số trên cùng một dòng, cách nhau một dấu cách. Bước nhảy phải khác 0. Nếu dùng range(5, 2), bước mặc định là +1 nên ngay từ đầu máy đã qua mốc 2 và không lặp lượt nào.</p>
+</article>
+<article id="trang-5"><div class="kicker">Trang 05 &nbsp; / &nbsp; VÒNG LẶP WHILE</div><h2>Khi nào while dừng?</h2>
+<p>Miu vẫn cần đếm từ 1 đến 3. Lần này, trước mỗi bước, máy hỏi “i còn nhỏ hơn hoặc bằng 3 không?”. Đúng thì làm tiếp, sai thì ra khỏi vòng lặp.</p>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>i = <span class="number">1</span>
+<span class="kw">while</span> i &lt;= <span class="number">3</span>:
+    <span class="fn">print</span>(i)
+<mark>    i = i + <span class="number">1</span></mark>
+<span class="fn">print</span>(<span class="string">"Xong!"</span>)</code></pre></div>
+<h4>Dòng được tô sáng</h4>
+<p>Lấy i cũ cộng 1 rồi lưu lại vào i. Nếu i đang là 2, máy tính 2 + 1 rồi thay giá trị cũ bằng 3.</p>
+<img class="flow" loading="lazy" src="anh/while.jpg" alt="Kiểm tra i ≤ 3. Nếu đúng thì in i rồi tăng i và quay lại kiểm tra. Nếu sai thì dừng." width="268" height="269">
+<h3>Ba lần in, bốn lần kiểm tra</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">i lúc kiểm tra</th><th scope="col">i &lt;= 3</th><th scope="col">Máy làm gì?</th><th scope="col">i sau lượt</th></tr></thead><tbody><tr><td>1</td><td>Đúng</td><td>In 1 rồi tăng i</td><td>2</td></tr><tr><td>2</td><td>Đúng</td><td>In 2 rồi tăng i</td><td>3</td></tr><tr><td>3</td><td>Đúng</td><td>In 3 rồi tăng i</td><td>4</td></tr><tr class="focus"><td>4</td><td>Sai</td><td>Thoát vòng lặp</td><td>Vẫn là 4</td></tr></tbody></table></div>
+<p>Sau khi thoát, máy chạy dòng cuối và in “Xong!”. Nếu ngay từ đầu i = 4, máy bỏ qua cả hai dòng thụt vào và chỉ in “Xong!”.</p>
+<aside class="note n2"><strong>Nếu quên tăng i thì sao?</strong><p>i cứ bằng 1 nên điều kiện luôn đúng. Máy sẽ in 1 mãi. Nhấn Ctrl+C trong cửa sổ Shell để dừng, rồi thêm lại dòng cập nhật i.</p></aside>
+<div id="demo" hidden><h3>Thử làm máy tính</h3><div class="stones"><b>1</b><b>2</b><b>3</b><b>4</b></div><p aria-live="polite">Bắt đầu với i = 1. Nếu i ≤ 3, máy in i và tăng i thêm 1. Em thử xem khi nào máy dừng nhé.</p><button>Kiểm tra i ≤ 3</button></div>
+</article>
+<article id="trang-6"><div class="kicker">Trang 06 &nbsp; / &nbsp; CÁCH ĐỌC MÃ</div><h2>Chọn for hay while?</h2>
+<p>Hãy thử nói thành lời việc em muốn máy làm. Câu em nói sẽ gợi ý cách viết.</p>
+<h3>for</h3>
+<strong>“Với từng viên đá…”</strong>
+<p>Em có một dãy để đi qua. Máy tự lấy phần tử tiếp theo và dừng khi hết dãy.</p>
+<h3>while</h3>
+<strong>“Khi mã vẫn còn sai…”</strong>
+<p>Em có một điều kiện cần kiểm tra. Máy làm lại khi điều kiện còn đúng.</p>
+<h3>Giải mã những dấu hay gặp</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Cách viết</th><th scope="col">Đọc thành lời</th><th scope="col">Nếu i đang bằng 3</th></tr></thead><tbody><tr><td>i = 4</td><td>Gán giá trị 4 cho i</td><td>i đổi thành 4</td></tr><tr><td>i == 4</td><td>i có bằng 4 không?</td><td>Sai (False)</td></tr><tr><td>i != 4</td><td>i có khác 4 không?</td><td>Đúng (True)</td></tr><tr><td>i &lt; 3</td><td>i có nhỏ hơn 3 không?</td><td>Sai (False)</td></tr><tr><td>i &lt;= 3</td><td>i có nhỏ hơn hoặc bằng 3?</td><td>Đúng (True)</td></tr><tr><td>i += 2</td><td>Viết gọn của i = i + 2</td><td>i đổi thành 5</td></tr></tbody></table></div>
+<p><strong>Mỗi dòng trong bảng bắt đầu lại với i = 3.</strong></p>
+<h3>Nếu chỉ cần hỏi một lần thì sao?</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>i = <span class="number">1</span>
+<span class="kw">if</span> i &lt;= <span class="number">3</span>:
+    <span class="fn">print</span>(i)
+    i = i + <span class="number">1</span></code></pre></div>
+<p>if nghĩa là “nếu”. Máy kiểm tra đúng một lần ở đây, in 1 rồi tăng i lên 2 và đi tiếp.</p>
+<p>Thay if bằng while, máy quay lại hỏi sau mỗi lượt. Lúc ấy, em sẽ thấy cả 1, 2 và 3.</p>
+</article>
+<article id="trang-7"><div class="kicker">Trang 07 &nbsp; / &nbsp; BÀI TRÊN BẢNG</div><h2>Cộng các số chẵn từ 2 đến 100</h2>
+<div class="math">S = 2 + 4 + 6 + 8 + … + 100</div>
+<p>Gọi k là số sắp cộng, S là tổng đã có. Ban đầu chưa cộng số nào nên S = 0. Mỗi lần cộng xong, em chuyển sang số chẵn tiếp theo.</p>
+<h3>Cách 1 / Dùng for</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">2</span>, <span class="number">101</span>, <span class="number">2</span>):
+    S = S + k
+<span class="fn">print</span>(S)</code></pre></div>
+<p>range tự tăng k thêm 2. Mốc 101 giúp ta lấy được cả số 100.</p>
+<h3>Cách 2 / Dùng while</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+k = <span class="number">2</span>
+<span class="kw">while</span> k &lt; <span class="number">101</span>:
+    S = S + k
+<mark>    k = k + <span class="number">2</span></mark>
+<span class="fn">print</span>(S)</code></pre></div>
+<p>Em tự tăng k thêm 2. Có thể viết gọn dòng tô sáng thành k += 2.</p>
+<h3>Theo dõi S trong cách dùng while</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Lượt</th><th scope="col">k</th><th scope="col">S trước khi cộng</th><th scope="col">S sau khi cộng</th><th scope="col">k tiếp theo</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>0</td><td>0 + 2 = 2</td><td>4</td></tr><tr><td>2</td><td>4</td><td>2</td><td>2 + 4 = 6</td><td>6</td></tr><tr><td>3</td><td>6</td><td>6</td><td>6 + 6 = 12</td><td>8</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr class="focus"><td>50</td><td>100</td><td>2450</td><td>2450 + 100 = 2550</td><td>102</td></tr></tbody></table></div>
+<p>Lúc này 102 &lt; 101 là sai. Máy ra khỏi vòng lặp và in 2550. Có 50 lượt vì số chẵn thứ 50 chính là 2 × 50 = 100.</p>
+<aside class="note n0"><strong>Tự kiểm tra bằng cách ghép cặp</strong><p>Ghép số đầu với số cuối. Ta có 2 + 100 = 102, rồi 4 + 98 = 102. Cứ thế, 50 số tạo thành 25 cặp có cùng tổng. Vậy S = 25 × 102 = 2550.</p></aside>
+</article>
+<article id="trang-8"><div class="kicker">Trang 08 &nbsp; / &nbsp; BÀI TRÊN BẢNG</div><h2>Nhập lại đến khi đúng mã</h2>
+<img class="portrait" loading="lazy" src="anh/cua.jpg" alt="Miu mở cửa" width="136" height="136">
+<p>Cánh cửa của Miu mở khi em nhập số 12341234. Em có biết trước mình sẽ thử mấy lần không?</p>
+<p>Em có thể thử một lần hoặc nhiều lần. Dùng while để máy hỏi lại chừng nào số em nhập còn khác mã mẫu.</p>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"Nhập mã số: "</span>))
+<span class="kw">while</span> n != <span class="number">12341234</span>:
+    <span class="fn">print</span>(<span class="string">"Mã chưa đúng."</span>)
+<mark>    n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"Em nhập lại nhé: "</span>))</mark>
+<span class="fn">print</span>(<span class="string">"Em đã nhập đúng mã!"</span>)</code></pre></div>
+<div class="step"><b>1</b><p>input() nhận phần em gõ dưới dạng chữ. int() đổi chuỗi chữ số thành số nguyên. Máy lưu số đó vào n.</p></div>
+<div class="step"><b>2</b><p>Dấu != có nghĩa là “khác”. Nếu n còn khác mã mẫu, máy báo sai và đọc một số mới. Dòng tô sáng giúp n thay đổi.</p></div>
+<div class="step"><b>3</b><p>Khi n bằng mã mẫu, điều kiện sai. Máy bỏ qua khối lặp và chạy dòng báo đúng ở ngoài while.</p></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Em nhập n</th><th scope="col">n != 12341234</th><th scope="col">Máy làm gì?</th></tr></thead><tbody><tr><td>111</td><td>Đúng</td><td>Báo sai, hỏi lại</td></tr><tr><td>22</td><td>Đúng</td><td>Báo sai, hỏi lại</td></tr><tr class="focus"><td>12341234</td><td>Sai</td><td>Ra khỏi vòng lặp, báo đúng</td></tr></tbody></table></div>
+<p>Nếu nhập đúng ngay, máy vẫn đọc n một lần nhưng thân while chạy 0 lần.</p>
+<aside class="note n1"><strong>Chỉ dùng mã mẫu</strong><p>Hãy gõ số nguyên. Nếu gõ chữ như abc, int() sẽ báo lỗi ValueError.</p></aside>
+</article>
+<article id="trang-9"><div class="kicker">Trang 09 &nbsp; / &nbsp; BÀI TRÊN MÀN HÌNH</div><h2>Có cộng cả 10² không?</h2>
+<p>Đề bài yêu cầu cộng các bình phương nhỏ hơn 100, bắt đầu từ 1². Bình phương của k là k nhân với chính nó. Trong Python, em viết k * k.</p>
+<img class="figure" loading="lazy" src="anh/vuong.jpg" alt="Từ hình vuông cạnh 1 đến cạnh 4 có 1, 4, 9 và 16 ô." width="508" height="108">
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+k = <span class="number">1</span>
+<mark><span class="kw">while</span> k * k &lt; <span class="number">100</span>:</mark>
+    S = S + k * k
+    k = k + <span class="number">1</span>
+<span class="fn">print</span>(S)</code></pre></div>
+<p>Kiểm tra bình phương trước khi cộng. Nếu k = 9 thì 9 × 9 = 81, vẫn nhỏ hơn 100.</p>
+<p>Khi k tăng lên 10, phép thử 100 &lt; 100 là sai. Máy dừng và bỏ qua 100.</p>
+<h3>Tổng thay đổi sau mỗi lần cộng</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">k</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><td>k × k</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td></tr><tr><td>S</td><td>1</td><td>5</td><td>14</td><td>30</td><td>55</td><td>91</td><td>140</td><td>204</td><td>285</td></tr></tbody></table></div>
+<p>Đọc cột cuối. Trước khi cộng 81, tổng là 204. Sau đó S = 204 + 81 = 285. Máy in 285 sau 9 lượt lặp.</p>
+<aside class="note n1"><strong>Đổi một dấu, kết quả đổi ra sao?</strong><p>Nếu đề cho phép bình phương bằng 100, em viết k * k &lt;= 100. Lúc đó máy cộng thêm 10² và in 285 + 100 = 385.</p></aside>
+</article>
+<article id="trang-10"><div class="kicker">Trang 10 &nbsp; / &nbsp; DANH SÁCH</div><h2>Số thứ ba lại có chỉ số 2?</h2>
+<p>Danh sách A giống một hàng ô có đánh số. Mỗi ô chứa một giá trị. Số ghi trên ô là chỉ số i, còn A[i] là giá trị em lấy ra từ ô đó.</p>
+<div class="indices"><span><small>i</small><b>A[i]</b></span><span class=""><small>0</small><b>3</b></span><span class=""><small>1</small><b>2</b></span><span class="chosen"><small>2</small><b>1</b></span><span class="chosen"><small>3</small><b>5</b></span><span class="chosen"><small>4</small><b>6</b></span><span class=""><small>5</small><b>10</b></span><span class=""><small>6</small><b>7</b></span><span class=""><small>7</small><b>12</b></span><span class=""><small>8</small><b>18</b></span></div>
+<p>Python đánh số từ 0. Vì vậy A[0] là 3, A[1] là 2, còn A[2] là 1. Em đếm được 9 phần tử, tức len(A) bằng 9. Chỉ số cuối là 9 - 1 = 8.</p>
+<h3>Đề bài trong sách yêu cầu in một phần của A</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">3</span>, <span class="number">2</span>, <span class="number">1</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">10</span>, <span class="number">7</span>, <span class="number">12</span>, <span class="number">18</span>]
+<mark><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">2</span>, <span class="number">5</span>):</mark>
+    <span class="fn">print</span>(A[i], end=<span class="string">" "</span>)</code></pre></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Lượt</th><th scope="col">Chỉ số i</th><th scope="col">Lấy ô nào?</th><th scope="col">Giá trị in ra</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>A[2]</td><td>1</td></tr><tr><td>2</td><td>3</td><td>A[3]</td><td>5</td></tr><tr><td>3</td><td>4</td><td>A[4]</td><td>6</td></tr></tbody></table></div>
+<div class="result"><b>Kết quả</b><code>1 5 6</code></div>
+<p>range(2, 5) dừng trước 5. Mỗi lần in, end=" " thêm một dấu cách thay cho việc xuống dòng. Nếu muốn xuống dòng sau cả dãy, em viết print() thẳng hàng với for.</p>
+<p>Muốn hỏi một số có trong A không, em dùng in. Với dãy trên, 6 in A cho True (đúng), còn 4 in A cho False (sai).</p>
+<p><strong>Thử thay A[i] bằng i trong dòng in. Lúc này máy sẽ in 2 3 4.</strong></p>
+</article>
+<article id="trang-11"><div class="kicker">Trang 11 &nbsp; / &nbsp; DANH SÁCH</div><h2>Cộng giá trị hay đếm số lượng?</h2>
+<img class="portrait" loading="lazy" src="anh/sao.jpg" alt="Miu bỏ sao vào lọ" width="136" height="136">
+<p>Miu nhặt được ba túi, lần lượt có 3, 5 và 6 ngôi sao. Nếu em hỏi có bao nhiêu ngôi sao thì phải cộng 3 + 5 + 6. Nếu hỏi có mấy túi thì mỗi túi chỉ tính một lần.</p>
+<p>Thử thêm -2 và 0 để xem lệnh if bỏ qua số nào.</p>
+<h3>Câu a / Tổng các số dương</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">3</span>, -<span class="number">2</span>, <span class="number">0</span>, <span class="number">5</span>, <span class="number">6</span>]
+S = <span class="number">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(A)):
+    <span class="kw">if</span> A[i] &gt; <span class="number">0</span>:
+<mark>        S = S + A[i]</mark>
+<span class="fn">print</span>(S)</code></pre></div>
+<h3>Câu b / Đếm các số dương</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">3</span>, -<span class="number">2</span>, <span class="number">0</span>, <span class="number">5</span>, <span class="number">6</span>]
+C = <span class="number">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(A)):
+    <span class="kw">if</span> A[i] &gt; <span class="number">0</span>:
+<mark>        C = C + <span class="number">1</span></mark>
+<span class="fn">print</span>(C)</code></pre></div>
+<p>range(len(A)) cho đủ các chỉ số từ 0 đến 4. Ở mỗi ô, máy chỉ cập nhật S hoặc C nếu A[i] lớn hơn 0.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">i</th><th scope="col">A[i]</th><th scope="col">A[i] &gt; 0</th><th scope="col">S sau lượt</th><th scope="col">C sau lượt</th></tr></thead><tbody><tr><td>0</td><td>3</td><td>Đúng</td><td>0 + 3 = 3</td><td>0 + 1 = 1</td></tr><tr><td>1</td><td>-2</td><td>Sai</td><td>Giữ 3</td><td>Giữ 1</td></tr><tr><td>2</td><td>0</td><td>Sai</td><td>Giữ 3</td><td>Giữ 1</td></tr><tr><td>3</td><td>5</td><td>Đúng</td><td>3 + 5 = 8</td><td>1 + 1 = 2</td></tr><tr class="focus"><td>4</td><td>6</td><td>Đúng</td><td>8 + 6 = 14</td><td>2 + 1 = 3</td></tr></tbody></table></div>
+<p>Kết quả là S = 14 và C = 3. Số 0 bị bỏ qua vì 0 không lớn hơn 0.</p>
+<aside class="note n0"><strong>Nếu dùng đúng dãy 9 số ở trang 10</strong><p>Cả 9 phần tử đều dương. Câu a in tổng 64, còn câu b in số lượng 9. Trong tệp 03, em sẽ thấy cách tính cả hai chỉ bằng một vòng lặp.</p></aside>
+</article>
+<article id="trang-12"><div class="kicker">Trang 12 &nbsp; / &nbsp; DANH SÁCH</div><h2>Chọn đúng các số chẵn</h2>
+<p>Một số nguyên là số chẵn khi chia cho 2 dư 0. Trong Python, dấu % lấy phần dư. Điều kiện x % 2 == 0 hỏi “x chia cho 2 có dư 0 không?”.</p>
+<img class="figure" loading="lazy" src="anh/chan.jpg" alt="-2, 0 và 6 chia 2 dư 0. Bỏ qua 3 và 5." width="516" height="107">
+<h3>Cách ngắn khi em chỉ cần giá trị</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">3</span>, -<span class="number">2</span>, <span class="number">0</span>, <span class="number">5</span>, <span class="number">6</span>]
+<span class="kw">for</span> x <span class="kw">in</span> A:
+<mark>    <span class="kw">if</span> x % <span class="number">2</span> == <span class="number">0</span>:</mark>
+        <span class="fn">print</span>(x, end=<span class="string">" "</span>)</code></pre></div>
+<p>x nhận thẳng từng số trong A. Nếu điều kiện đúng, máy in x. Nếu sai, máy chuyển sang số tiếp theo.</p>
+<div class="result"><b>Kết quả</b><code>-2 0 6</code></div>
+<h3>Cách dùng chỉ số giống bài trong sách</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">3</span>, <span class="number">2</span>, <span class="number">1</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">10</span>, <span class="number">7</span>, <span class="number">12</span>, <span class="number">18</span>]
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(A)):
+    <span class="kw">if</span> A[i] % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="fn">print</span>(A[i], end=<span class="string">" "</span>)</code></pre></div>
+<p>Với dãy 9 số trong sách, máy in 2 6 10 12 18. Điều kiện kiểm tra giá trị A[i]. Nếu viết i % 2 == 0, em lại chọn các ô có chỉ số chẵn.</p>
+<aside class="note n1"><strong>Ghi nhớ</strong><p>Số âm cũng có thể chẵn. Số 0 là số chẵn, dù 0 không phải số dương.</p></aside>
+</article>
+<article id="trang-13"><div class="kicker">Trang 13 &nbsp; / &nbsp; DANH SÁCH</div><h2>Thêm và xóa một phần tử</h2>
+<p>Mỗi lần gọi A.append(x), máy đặt x vào cuối A và độ dài tăng thêm 1. Ví dụ, nếu A = [1, 2] thì sau lệnh A.append(10), A trở thành [1, 2, 10].</p>
+<h3>Làm theo hai lệnh cuối trang 113</h3>
+<h4>Ban đầu</h4>
+<small>5 phần tử</small>
+<div class="indices"><span><small>i</small><b>A[i]</b></span><span class=""><small>0</small><b>2</b></span><span class="hot"><small>1</small><b>4</b></span><span class=""><small>2</small><b>10</b></span><span class=""><small>3</small><b>1</b></span><span class=""><small>4</small><b>0</b></span></div>
+<h4>A.append(100)</h4>
+<small>6 phần tử</small>
+<div class="indices"><span><small>i</small><b>A[i]</b></span><span class=""><small>0</small><b>2</b></span><span class="hot"><small>1</small><b>4</b></span><span class=""><small>2</small><b>10</b></span><span class=""><small>3</small><b>1</b></span><span class=""><small>4</small><b>0</b></span><span class="chosen"><small>5</small><b>100</b></span></div>
+<h4>del A[1]</h4>
+<small>Còn 5 phần tử</small>
+<div class="indices"><span><small>i</small><b>A[i]</b></span><span class=""><small>0</small><b>2</b></span><span class=""><small>1</small><b>10</b></span><span class=""><small>2</small><b>1</b></span><span class=""><small>3</small><b>0</b></span><span class="chosen"><small>4</small><b>100</b></span></div>
+<p>Ô màu vàng có chỉ số 1 và chứa số 4. Lệnh del A[1] xóa số 4. Các ô phía sau dịch sang trái một vị trí, nên bây giờ A[1] bằng 10.</p>
+<h3>Luyện tập với danh sách vừa nhận được</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">2</span>, <span class="number">10</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">100</span>]
+A.<span class="fn">insert</span>(<span class="number">0</span>, <span class="number">8</span>)
+<span class="kw">if</span> <span class="fn">len</span>(A) &gt; <span class="number">0</span>:
+    <span class="kw">del</span> A[-<span class="number">1</span>]
+<span class="fn">print</span>(A)</code></pre></div>
+<p>insert(0, 8) chèn số 8 vào đầu. Các số đang có dịch sang phải một ô.</p>
+<p>Chỉ số -1 trỏ tới phần tử cuối. Kiểm tra A còn phần tử rồi mới dùng del A[-1] để xóa 100.</p>
+<div class="result"><b>Kết quả cuối</b><code>[8, 2, 10, 1, 0]</code></div>
+</article>
+<article id="trang-14"><div class="kicker">Trang 14 &nbsp; / &nbsp; DANH SÁCH</div><h2>Nhập dãy số và tính trung bình</h2>
+<p>Em muốn nhập bao nhiêu số? Gọi số lượng đó là n. Cần n lớn hơn 0 vì để tính trung bình, ta phải chia tổng T cho n.</p>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"Số lượng: "</span>))
+<span class="kw">while</span> n &lt;= <span class="number">0</span>:
+    n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"Nhập lại n lớn hơn 0: "</span>))
+A = []
+T = <span class="number">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+    num = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"Nhập số thứ "</span> + <span class="fn">str</span>(i + <span class="number">1</span>) + <span class="string">": "</span>))
+<mark>    A.<span class="fn">append</span>(num)</mark>
+<mark>    T = T + num</mark>
+<span class="fn">print</span>(<span class="string">"Dãy số đã nhập"</span>)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+    <span class="fn">print</span>(A[i], end=<span class="string">" "</span>)
+<span class="fn">print</span>()
+<span class="fn">print</span>(<span class="string">"Tổng ="</span>, T)
+<span class="fn">print</span>(<span class="string">"Trung bình ="</span>, T / n)</code></pre></div>
+<div class="step"><b>1</b><p>Nếu n bằng 0 hoặc âm, while sẽ hỏi lại. Khi n hợp lệ, em chuẩn bị danh sách rỗng A = [] và đặt tổng T = 0.</p></div>
+<div class="step"><b>2</b><p>Vòng for đầu chạy n lượt. Lượt đầu i = 0, nên dùng i + 1 để hỏi số thứ 1. str() đổi số thứ tự thành chữ để ghép vào lời hỏi.</p></div>
+<div class="step"><b>3</b><p>Mỗi lượt lưu num vào A rồi cộng num vào T. Vòng for thứ hai in lại dãy. Dòng print() giúp kết quả tiếp theo xuống dòng.</p></div>
+<h3>Chạy thử với n = 3 và ba số 4, -2, 7</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">i</th><th scope="col">Số vừa nhập</th><th scope="col">A sau khi thêm</th><th scope="col">T sau khi cộng</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>[4]</td><td>4</td></tr><tr><td>1</td><td>-2</td><td>[4, -2]</td><td>2</td></tr><tr class="focus"><td>2</td><td>7</td><td>[4, -2, 7]</td><td>9</td></tr></tbody></table></div>
+<div class="result"><b>Kết quả</b><code>Tổng = 9      Trung bình = 3.0</code></div>
+</article>
+<article id="trang-15"><div class="kicker">Trang 15 &nbsp; / &nbsp; DANH SÁCH</div><h2>Số lớn nhất nằm ở ô nào?</h2>
+<p>Ta cần tìm cả giá trị và chỉ số của số lớn nhất, rồi làm tương tự với số nhỏ nhất. Nếu một số xuất hiện nhiều lần, ở đây ta giữ lần đầu tiên.</p>
+<div class="indices"><span><small>i</small><b>A[i]</b></span><span class=""><small>0</small><b>4</b></span><span class="chosen"><small>1</small><b>9</b></span><span class="chosen"><small>2</small><b>-2</b></span><span class="hot"><small>3</small><b>9</b></span><span class=""><small>4</small><b>1</b></span></div>
+<p>Tạm chọn ô 0 cho cả hai. Từ ô 1 trở đi, nếu thấy số lớn hơn thì đổi i_max. Nếu thấy số nhỏ hơn thì đổi i_min. Hai biến này giữ chỉ số.</p>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">4</span>, <span class="number">9</span>, -<span class="number">2</span>, <span class="number">9</span>, <span class="number">1</span>]
+<span class="kw">if</span> <span class="fn">len</span>(A) == <span class="number">0</span>:
+    <span class="fn">print</span>(<span class="string">"Danh sách rỗng"</span>)
+<span class="kw">else</span>:
+    i_max = <span class="number">0</span>
+    i_min = <span class="number">0</span>
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="fn">len</span>(A)):
+<mark>        <span class="kw">if</span> A[i] &gt; A[i_max]:</mark>
+            i_max = i
+<mark>        <span class="kw">if</span> A[i] &lt; A[i_min]:</mark>
+            i_min = i
+    <span class="fn">print</span>(<span class="string">"Lớn nhất"</span>, A[i_max], <span class="string">"ở chỉ số"</span>, i_max)
+    <span class="fn">print</span>(<span class="string">"Nhỏ nhất"</span>, A[i_min], <span class="string">"ở chỉ số"</span>, i_min)</code></pre></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Ô vừa xét</th><th scope="col">Lớn nhất (chỉ số)</th><th scope="col">Nhỏ nhất (chỉ số)</th><th scope="col">Vì sao?</th></tr></thead><tbody><tr><td>0</td><td>4 (0)</td><td>4 (0)</td><td>Tạm lấy ô đầu</td></tr><tr><td>1</td><td>9 (1)</td><td>4 (0)</td><td>9 lớn hơn 4</td></tr><tr><td>2</td><td>9 (1)</td><td>-2 (2)</td><td>-2 nhỏ hơn 4</td></tr><tr class="focus"><td>3</td><td>9 (1)</td><td>-2 (2)</td><td>9 bằng 9, giữ ô 1</td></tr><tr><td>4</td><td>9 (1)</td><td>-2 (2)</td><td>Không đổi</td></tr></tbody></table></div>
+<p>Lớn nhất là 9 ở chỉ số 1. Nhỏ nhất là -2 ở chỉ số 2.</p>
+<p>Chỉ cập nhật khi lớn hơn hoặc nhỏ hơn hẳn nên số 9 thứ hai không thay thế số 9 đầu tiên. Nếu A rỗng, máy chỉ in thông báo vì không có ô đầu để xét.</p>
+</article>
+<article id="trang-16"><div class="kicker">Trang 16 &nbsp; / &nbsp; TỰ SỬA LỖI</div><h2>Khi kết quả không như em đoán</h2>
+<p>Đầu tiên, thử cho máy chạy với vài số nhỏ. Dùng bút khoanh những dòng nằm trong vòng lặp, rồi ghi giá trị của biến sau mỗi lượt.</p>
+<h3>Vị trí của print() thay đổi điều gì?</h3>
+<h4>In sau mỗi lượt</h4>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">4</span>):
+    S = S + k
+<mark>    <span class="fn">print</span>(S)</mark></code></pre></div>
+<p>Máy in 1, 3, 6 trên ba dòng. Em nhìn thấy từng tổng tạm thời.</p>
+<h4>In sau khi lặp xong</h4>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">4</span>):
+    S = S + k
+<mark><span class="fn">print</span>(S)</mark></code></pre></div>
+<p>Máy chỉ in 6 một lần, sau khi cộng đủ 1 + 2 + 3.</p>
+<h3>Bốn chỗ nên nhìn lại</h3>
+<h4>Máy báo SyntaxError</h4>
+<p>Sau for, while và if cần dấu hai chấm (:). Python phân biệt chữ hoa, chữ thường. Hãy viết while bằng chữ thường.</p>
+<h4>Máy báo IndentationError</h4>
+<p>Thụt vào 4 dấu cách cho mỗi cấp. Nếu if ở trong for, lệnh bên trong if thường thụt vào tổng cộng 8 dấu cách.</p>
+<h4>Vòng while cứ chạy mãi</h4>
+<p>Dừng bằng Ctrl+C trong Shell. Kiểm tra xem em đã tăng biến đếm hay đọc dữ liệu mới bên trong vòng lặp chưa.</p>
+<h4>Máy báo IndexError</h4>
+<p>Nếu A có 5 phần tử, các chỉ số không âm hợp lệ là 0 đến 4. Để đi qua hết các ô, dùng range(len(A)).</p>
+<aside class="note n0"><strong>Cách nhìn thấy máy đang làm gì</strong><p>Đặt print(k, S) ngay sau dòng cộng, cùng mức thụt vào, để xem từng lượt.</p></aside>
+</article>
+<article id="trang-17"><div class="kicker">Trang 17 &nbsp; / &nbsp; TỰ LUYỆN</div><h2>Em thử làm máy tính</h2>
+<p>Em hãy dự đoán trước khi chạy mã. Ghi kết quả ra giấy rồi đối chiếu với lời giải ở trang 19.</p>
+<h3 id="bai-1"><b>1</b> Mốc dừng có được in không?</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">2</span>, <span class="number">11</span>, <span class="number">3</span>):
+    <span class="fn">print</span>(i, end=<span class="string">" "</span>)</code></pre></div>
+<p>Em ghi các số máy sẽ in. Giải thích vì sao có hoặc không có 11.</p>
+<h3 id="bai-2"><b>2</b> Mỗi lượt nhảy thêm 7</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>k = <span class="number">1</span>
+<span class="kw">while</span> k &lt; <span class="number">30</span>:
+    <span class="fn">print</span>(k, end=<span class="string">" "</span>)
+    k = k + <span class="number">7</span></code></pre></div>
+<p>Máy in những số nào? Sau khi ra khỏi vòng lặp, k bằng bao nhiêu?</p>
+<h3 id="bai-3"><b>3</b> Tổng bị mất ở đâu?</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code><span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">4</span>):
+    S = <span class="number">0</span>
+    S = S + k
+<span class="fn">print</span>(S)</code></pre></div>
+<p>Em muốn tính 1 + 2 + 3. Đoạn này in số mấy? Em sẽ chuyển dòng nào đi đâu để có kết quả đúng?</p>
+<h3 id="bai-4"><b>4</b> Một dòng in hai số</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">7</span>, <span class="number">2</span>, <span class="number">8</span>, <span class="number">1</span>]
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">4</span>, <span class="number">2</span>):
+    <span class="fn">print</span>(i, A[i])</code></pre></div>
+<p>Em viết ra hai dòng kết quả. Số nào là chỉ số, số nào là giá trị?</p>
+<a class="jump" href="#trang-19">Đối chiếu bài 1 đến 4 ở trang 19 →</a>
+</article>
+<article id="trang-18"><div class="kicker">Trang 18 &nbsp; / &nbsp; TỰ LUYỆN</div><h2>Tự viết một vòng lặp</h2>
+<img class="portrait" loading="lazy" src="anh/miu.jpg" alt="Miu ghi chép" width="136" height="136">
+<p>Trước khi viết mã, em thử trả lời ba câu hỏi. Ban đầu em có gì? Mỗi lượt làm gì? Đến lúc nào thì dừng?</p>
+<h3 id="bai-5"><b>5</b> Cộng các số lẻ từ 1 đến 9</h3>
+<p>Tính 1 + 3 + 5 + 7 + 9 bằng for. Sau đó viết lại bằng while. Hai cách phải in cùng một tổng. Em chọn bước nhảy là bao nhiêu?</p>
+<h3 id="bai-6"><b>6</b> Số vừa dương vừa chẵn</h3>
+<p>Với A = [-3, 0, 4, 7, 8, -2], hãy tính tổng và đếm các số vừa dương vừa chẵn. Em thử viết hai lệnh if lồng nhau. Số 0 có được tính không?</p>
+<h3 id="bai-7"><b>7</b> Yêu cầu nhập lại</h3>
+<p>Nhập số nguyên n. Khi n nhỏ hơn hoặc bằng 0, yêu cầu nhập lại. Sau đó tính tổng từ 1 đến n. Em thử lần lượt nhập -1, 0, 4.</p>
+<h3 id="bai-8"><b>8</b> Khi danh sách toàn số âm</h3>
+<p>Cho A = [-6, -1, -4, -1, -8]. Hãy tìm số lớn nhất và chỉ số đầu tiên của nó. Nếu đặt giá trị lớn nhất ban đầu là 0 thì có gì sai?</p>
+<a class="jump" href="#trang-20">Đối chiếu bài 5 đến 8 ở trang 20 →</a>
+</article>
+<article id="trang-19"><div class="kicker">Trang 19 &nbsp; / &nbsp; LỜI GIẢI</div><h2>Đáp án phần dự đoán</h2>
+<h3 id="giai-1"><b>1</b> Máy in 2 5 8</h3>
+<a class="jump" href="#trang-17">← Đề bài 1 đến 4</a>
+<p>Em bắt đầu từ 2 rồi cộng thêm 3 sau mỗi lượt. Sau 8 sẽ là 11. Vì 11 chính là mốc dừng của range(2, 11, 3), máy bỏ 11.</p>
+<h3 id="giai-2"><b>2</b> Máy in 1 8 15 22 29 rồi dừng với k = 36</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">k lúc kiểm tra</th><th scope="col">1</th><th scope="col">8</th><th scope="col">15</th><th scope="col">22</th><th scope="col">29</th><th scope="col">36</th></tr></thead><tbody><tr><td>k &lt; 30</td><td>Đúng</td><td>Đúng</td><td>Đúng</td><td>Đúng</td><td>Đúng</td><td>Sai</td></tr><tr><td>Hành động</td><td>In 1</td><td>In 8</td><td>In 15</td><td>In 22</td><td>In 29</td><td>Dừng</td></tr></tbody></table></div>
+<p>29 vẫn nhỏ hơn 30 nên được in. Sau đó 29 + 7 = 36. Máy kiểm tra thêm lần nữa và dừng trước khi in 36. Em có thể thử bằng tệp 11.</p>
+<h3 id="giai-3"><b>3</b> Bản ban đầu in 3. Sau khi sửa, máy in 6.</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code><mark>S = <span class="number">0</span></mark>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">4</span>):
+    S = S + k
+<span class="fn">print</span>(S)</code></pre></div>
+<p>Nếu đặt S = 0 trong vòng lặp, mỗi lượt sẽ xóa tổng cũ. Lượt cuối còn 0 + 3 = 3.</p>
+<p>Chuyển S = 0 lên trước for. Lúc ấy S lần lượt bằng 1, 3 rồi 6.</p>
+<h3 id="giai-4"><b>4</b> Bên trái là chỉ số, bên phải là giá trị</h3>
+<pre class="output">1 2
+3 1</pre>
+<p>range(1, 4, 2) cho hai chỉ số 1 và 3. Lượt đầu, A[1] bằng 2 nên in 1 2. Lượt sau, A[3] bằng 1 nên in 3 1.</p>
+<a class="jump" href="#trang-17">Quay lại đề bài 1 đến 4 →</a>
+</article>
+<article id="trang-20"><div class="kicker">Trang 20 &nbsp; / &nbsp; LỜI GIẢI</div><h2>Đáp án phần viết mã</h2>
+<h3 id="giai-5"><b>5</b> Hai cách đều cho tổng 25</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, <span class="number">10</span>, <span class="number">2</span>):
+    S = S + k
+<span class="fn">print</span>(S)</code></pre></div>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>S = <span class="number">0</span>
+k = <span class="number">1</span>
+<span class="kw">while</span> k &lt; <span class="number">10</span>:
+    S = S + k
+    k = k + <span class="number">2</span>
+<span class="fn">print</span>(S)</code></pre></div>
+<p>Bắt đầu ở 1 và tăng 2 để chỉ gặp số lẻ. Tổng là 1 + 3 + 5 + 7 + 9 = 25.</p>
+<h3 id="giai-6"><b>6</b> Có 2 số thỏa mãn, tổng là 12</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [-<span class="number">3</span>, <span class="number">0</span>, <span class="number">4</span>, <span class="number">7</span>, <span class="number">8</span>, -<span class="number">2</span>]
+S = <span class="number">0</span>
+C = <span class="number">0</span>
+<span class="kw">for</span> x <span class="kw">in</span> A:
+    <span class="kw">if</span> x &gt; <span class="number">0</span>:
+        <span class="kw">if</span> x % <span class="number">2</span> == <span class="number">0</span>:
+            S = S + x
+            C = C + <span class="number">1</span>
+<span class="fn">print</span>(S, C)</code></pre></div>
+<p>Lệnh if đầu giữ lại 4, 7, 8 vì chúng lớn hơn 0. Lệnh if bên trong chỉ cho qua 4 và 8 vì chúng chẵn.</p>
+<p>Máy in 12 2 vì in S trước, C sau. Số 0 bị loại từ điều kiện đầu tiên.</p>
+<h3 id="giai-7"><b>7</b> Nhập lại hai lần rồi in 10</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"n = "</span>))
+<span class="kw">while</span> n &lt;= <span class="number">0</span>:
+    n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="string">"n = "</span>))
+S = <span class="number">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="number">1</span>, n + <span class="number">1</span>):
+    S = S + i
+<span class="fn">print</span>(S)</code></pre></div>
+<p>-1 và 0 đều khiến máy hỏi lại. Khi em nhập 4, vòng while dừng.</p>
+<p>Đặt mốc dừng là n + 1 để có cả n. Với n = 4, tổng là 1 + 2 + 3 + 4 = 10.</p>
+<h3 id="giai-8"><b>8</b> Lớn nhất là -1 ở chỉ số 1</h3>
+<p>Dùng cách ở trang 15. Bắt đầu với A[0] = -6. Gặp -1 thì đổi sang ô 1. Ô 3 cũng là -1 nên giữ ô 1. Nếu lấy 0 làm giá trị lớn nhất ban đầu, em sẽ giữ nhầm số 0 vì các số trong A đều nhỏ hơn 0.</p>
+<a class="jump" href="#trang-18">← Đề bài 5 đến 8</a>
+</article>
+<article id="trang-21"><div class="kicker">Trang 21 &nbsp; / &nbsp; GHI NHỚ</div><h2>Phiếu ôn nhanh</h2>
+<img class="portrait" loading="lazy" src="anh/nhay.jpg" alt="Miu qua ba viên đá" width="136" height="136">
+<p>Trước khi chạy, chỉ vào dòng đầu tiên của vòng lặp. Em nói thử biến nào sẽ đổi và khi nào máy sẽ dừng.</p>
+<h3>Ba cách để in cùng dãy 2 4 6</h3>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code><span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="number">2</span>, <span class="number">7</span>, <span class="number">2</span>):
+    <span class="fn">print</span>(k, end=<span class="string">" "</span>)</code></pre></div>
+<p>Có quy luật tăng đều, em dùng range. Bắt đầu ở 2, tăng 2, dừng trước 7.</p>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>A = [<span class="number">2</span>, <span class="number">4</span>, <span class="number">6</span>]
+<span class="kw">for</span> x <span class="kw">in</span> A:
+    <span class="fn">print</span>(x, end=<span class="string">" "</span>)</code></pre></div>
+<p>Đã có danh sách, em lấy từng giá trị x. Nếu cần chỉ số, dùng for i in range(len(A)): rồi đọc A[i].</p>
+<div class="snippet"><div class="toolbar"><span>Python 3</span><button class="copy" hidden>Sao chép mã</button></div><pre tabindex="0"><code>k = <span class="number">2</span>
+<span class="kw">while</span> k &lt;= <span class="number">6</span>:
+    <span class="fn">print</span>(k, end=<span class="string">" "</span>)
+    k = k + <span class="number">2</span></code></pre></div>
+<p>Có điều kiện để tiếp tục, em dùng while. Đặt k ban đầu, kiểm tra trước mỗi lượt và nhớ thay đổi k.</p>
+<h3>Nhìn yêu cầu, nhớ dòng lệnh</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Em muốn…</th><th scope="col">Dòng lệnh cần nhớ</th><th scope="col">Điều cần để ý</th></tr></thead><tbody><tr><td>Cộng dồn</td><td>S = S + x</td><td>Đặt S = 0 trước vòng lặp</td></tr><tr><td>Đếm một lần</td><td>C = C + 1</td><td>Đặt C = 0 trước vòng lặp</td></tr><tr><td>Chọn số dương</td><td>if x &gt; 0:</td><td>Số 0 không dương</td></tr><tr><td>Chọn số chẵn</td><td>if x % 2 == 0:</td><td>0 và -2 đều chẵn</td></tr><tr><td>Thêm vào cuối</td><td>A.append(x)</td><td>Độ dài tăng thêm 1</td></tr><tr><td>Xóa ở cuối</td><td>del A[-1]</td><td>Kiểm tra A có phần tử</td></tr></tbody></table></div>
+<p><strong>Biết mình sai ở lượt nào là em đã biết bắt đầu sửa từ đâu.</strong></p>
+</article>
+<article id="tai"><div class="kicker">Đọc ngoại tuyến</div><h2>Tải tài liệu</h2>
+<p>Em có thể lưu sổ tay để đọc khi không có mạng. Bản Word và bản HTML ngoại tuyến giữ nguyên hình từng trang. Để sao chép mã, em dùng nút “Sao chép mã” trên trang này.</p>
+<div class="downloads">
+<a href="Thuc-hanh-Python.zip" download>11 bài thực hành và hướng dẫn <span>ZIP · 6 KB ↓</span></a>
+<a href="So-tay-Python.docx" download>Sổ tay Word <span>DOCX · 6,9 MB ↓</span></a>
+<a href="ban-in.html" download="So-tay-Python.html">Sổ tay ngoại tuyến <span>HTML · 6,3 MB ↓</span></a>
+<a href="So-tay-Python.pdf" download>Sổ tay để in <span>PDF · 6,9 MB ↓</span></a>
+</div>
+<a class="jump" href="#dau">Trở về đầu trang ↑</a></article>
+</div>
+</div>
+</main>
+</body></html>
